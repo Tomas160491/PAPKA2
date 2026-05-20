@@ -1,0 +1,8 @@
+<?php require_once __DIR__.'/bootstrap.php'; $error=''; if($_SERVER['REQUEST_METHOD']==='POST'){ if(Auth::attempt($_POST['login']??'', $_POST['password']??'')){ header('Location: '.(Auth::user()['role']==='admin'?'admin.php':'dashboard.php')); exit; } $error='Неверный логин или пароль'; } view_header('Авторизация'); ?>
+<div class="page-title"><h1>Авторизация</h1><a href="register.php">Еще не зарегистрированы? Регистрация</a></div>
+<div class="hero"><form class="card form" method="post" data-validate novalidate>
+<?php if($error): ?><div class="alert error"><?=e($error)?></div><?php endif; ?>
+<div class="field"><label>Логин</label><input name="login" data-rule="required"><span class="error-text" data-error-for="login"></span></div>
+<div class="field"><label>Пароль</label><input type="password" name="password" data-rule="required"><span class="error-text" data-error-for="password"></span></div>
+<button class="btn" type="submit">Войти</button><p class="lead">Администратор: <b>Admin</b> / <b>KorokNET</b></p></form><div class="slider"><div class="slides"><div class="slide"><img src="assets/images/optimized/slide1.webp" alt="Слайд"><span>Корочки.есть</span></div><div class="slide"><img src="assets/images/optimized/slide2.webp" alt="Слайд"><span>Учебные программы</span></div><div class="slide"><img src="assets/images/optimized/slide3.webp" alt="Слайд"><span>Удобная запись</span></div><div class="slide"><img src="assets/images/optimized/slide4.webp" alt="Слайд"><span>Контроль статуса</span></div></div><button class="prev" type="button">‹</button><button class="next" type="button">›</button><div class="dots"></div></div></div>
+<?php view_footer(); ?>
